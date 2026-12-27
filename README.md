@@ -155,6 +155,9 @@ Static linear analysis on `SonyA7IV_Offset_L_Bracket_V2.SLDPRT` (`6061-T6 (SS)`,
 
 <img width="1200" alt="GlamBOT Hardware and Software Co-Design Architecture including SanDisk 2TB SSD" src="docs/images/hw_sw_architecture.svg" />
 
+> [!TIP]
+> **Interactive Tabbed Diagram (Live Web App):** GitHub README disables JavaScript for security, so the SVG above uses pure CSS animated signal arrows. Open the **[Interactive 7-Tab Architecture Explorer (GitHub Pages)](https://jessekayman.github.io/GlamBOT-KR1410-SonyA7IV/)** to click through **Hardware**, **GlamBOT Studio**, and **Steps 1 → 4** live!
+
 ```text
                        ┌──────────────────────────────────────┐
                        │         LAPTOP / KIOSK PC            │
