@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlamBOT KR1410 — Interactive Hardware &amp; Software Architecture</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px;
+      background: #0B1120;
+      color: #F8FAFC;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    .container { width: 100%; max-width: 1120px; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .header h1 { margin: 0; font-size: 22px; color: #38BDF8; }
+    .header a { color: #94A3B8; font-size: 13px; text-decoration: none; border: 1px solid #334155; padding: 5px 10px; border-radius: 8px; }
+    .header a:hover { color: #F8FAFC; border-color: #38BDF8; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1E293B;
+    }
+    .tab-btn {
+      background: #111827;
+      color: #CBD5E1;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: #38BDF8; color: #F8FAFC; }
+    .tab-btn.active { background: #2563EB; border-color: #3B82F6; color: #FFFFFF; }
+    .canvas-wrap {
+      background: #0F172A;
+      border: 1px solid #1E293B;
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 780px; height: auto; display: block; }
+    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+    .flow-active { stroke-dasharray: 8 4; animation: dashFlow 0.7s linear infinite; opacity: 1 !important; stroke-width: 3.2 !important; }
+    .flow-idle { stroke-dasharray: 8 4; animation: dashFlow 1.2s linear infinite; opacity: 0.9; }
+    .dimmed { opacity: 0.22; transition: opacity 0.25s ease; }
+    .lit { opacity: 1; transition: opacity 0.25s ease; }
+    .desc-box {
+      margin-top: 16px;
+      background: #111827;
+      border: 1px solid #1E293B;
+      border-left: 4px solid #38BDF8;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #CBD5E1;
+    }
+    .desc-box strong { color: #F8FAFC; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>GlamBOT KR1410 + Sony A7 IV — Interactive System Architecture</h1>
+      <a href="https://github.com/JesseKayman/GlamBOT-KR1410-SonyA7IV">← Back to GitHub Repo</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-phase="all">Toàn hệ thống</button>
+      <button class="tab-btn" data-phase="hw">Tầng Phần cứng</button>
+      <button class="tab-btn" data-phase="sw">GlamBOT Studio</button>
+      <button class="tab-btn" data-phase="live">1. Live View</button>
+      <button class="tab-btn" data-phase="shoot">2. Đồng bộ Quay + Robot</button>
+      <button class="tab-btn" data-phase="render">3. Tải file SSD &amp; FFmpeg</button>
+      <button class="tab-btn" data-phase="review">4. Chọn Clip &amp; QR</button>
+    </div>
+
+    <div class="canvas-wrap">
+      <svg viewBox="0 0 960 360">
+        <defs>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+          </marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+          </marker>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+          </marker>
+          <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA" />
+          </marker>
+        </defs>
+
+        <!-- ZONE 1: HARDWARE -->
+        <rect x="10" y="10" width="280" height="340" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" />
+        <text x="24" y="32" font-size="12" font-weight="700" fill="#38BDF8">TẦNG PHẦN CỨNG (HARDWARE)</text>
+
+        <g class="node lit" data-phases="all hw shoot">
+          <rect x="22" y="46" width="256" height="68" rx="8" fill="#0B1120" stroke="#38BDF8" stroke-width="1.8" />
+          <text x="34" y="67" font-size="13" font-weight="700" fill="#F8FAFC">Kassow KR1410 (Cobot 7 trục)</text>
+          <text x="34" y="85" font-size="11.5" fill="#94A3B8">Tải 10 kg • Tầm với 1400 mm • CBun</text>
+          <text x="34" y="102" font-size="11.5" fill="#94A3B8">Bệ thép nặng + Nút E-Stop an toàn</text>
+        </g>
+
+        <g class="node lit" data-phases="all hw shoot live">
+          <rect x="22" y="126" width="256" height="58" rx="8" fill="#0B1120" stroke="#475569" stroke-width="1.5" />
+          <text x="34" y="146" font-size="12.5" font-weight="700" fill="#F8FAFC">EOAT V2 CNC + Đệm Cao Su</text>
+          <text x="34" y="164" font-size="11.5" fill="#94A3B8">Bích ISO-50 • L-Bracket 136mm • Cửa R6</text>
+        </g>
+
+        <g class="node lit" data-phases="all hw live shoot render">
+          <rect x="22" y="196" width="256" height="66" rx="8" fill="#0B1120" stroke="#F59E0B" stroke-width="1.8" />
+          <text x="34" y="217" font-size="13" font-weight="700" fill="#F8FAFC">Sony A7 IV (100/120fps)</text>
+          <text x="34" y="235" font-size="11.5" fill="#94A3B8">Dummy Battery • Đèn LED Flicker-Free</text>
+          <text x="34" y="252" font-size="11.5" fill="#94A3B8">Cáp HDMI 90° + USB-C 10Gbps High-Flex</text>
+        </g>
+
+        <g class="node lit" data-phases="all hw live">
+          <rect x="22" y="274" width="256" height="54" rx="8" fill="#0B1120" stroke="#10B981" stroke-width="1.6" />
+          <text x="34" y="296" font-size="12.5" font-weight="700" fill="#F8FAFC">USB Capture Card 4K60</text>
+          <text x="34" y="314" font-size="11.5" fill="#94A3B8">Clean HDMI → UVC (Độ trễ cực thấp)</text>
+        </g>
+
+        <line x1="150" y1="114" x2="150" y2="126" stroke="#64748B" stroke-width="2" />
+        <line x1="150" y1="184" x2="150" y2="196" stroke="#64748B" stroke-width="2" />
+        <line x1="150" y1="262" x2="150" y2="274" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr-green)" />
+
+        <!-- ZONE 2: SOFTWARE ORCHESTRATOR -->
+        <rect x="342" y="10" width="332" height="340" rx="12" fill="#111827" stroke="#38BDF8" stroke-width="2" />
+        <text x="356" y="32" font-size="12" font-weight="700" fill="#38BDF8">GLAMBOT STUDIO ORCHESTRATOR (LAPTOP)</text>
+
+        <g class="node lit" data-phases="all sw live shoot render review">
+          <rect x="356" y="46" width="304" height="56" rx="8" fill="#0B1120" stroke="#38BDF8" stroke-width="1.8" />
+          <text x="368" y="66" font-size="13" font-weight="700" fill="#F8FAFC">Core FSM &amp; Đồng bộ (&lt;20 ms)</text>
+          <text x="368" y="85" font-size="11.5" fill="#94A3B8">Safety Interlock • 3-2-1 • Rec (+200ms) → Go</text>
+        </g>
+
+        <g class="node lit" data-phases="all sw shoot">
+          <rect x="356" y="114" width="304" height="54" rx="8" fill="#0B1120" stroke="#38BDF8" stroke-width="1.5" />
+          <text x="368" y="134" font-size="12.5" font-weight="700" fill="#F8FAFC">Module Điều khiển Robot (Look-At 7-DoF)</text>
+          <text x="368" y="153" font-size="11.5" fill="#94A3B8">MATLAB / ROS 2 Quỹ đạo • TCP/IP Socket 100Hz</text>
+        </g>
+
+        <g class="node lit" data-phases="all sw shoot render">
+          <rect x="356" y="180" width="304" height="54" rx="8" fill="#0B1120" stroke="#F59E0B" stroke-width="1.5" />
+          <text x="368" y="200" font-size="12.5" font-weight="700" fill="#F8FAFC">Module Máy ảnh (Sony CrSDK / PTP)</text>
+          <text x="368" y="219" font-size="11.5" fill="#94A3B8">Trigger Start/Stop • Auto-Transfer MP4 (2–4s)</text>
+        </g>
+
+        <g class="node lit" data-phases="all sw live render review">
+          <rect x="356" y="246" width="304" height="82" rx="8" fill="#0B1120" stroke="#A78BFA" stroke-width="1.5" />
+          <text x="368" y="268" font-size="12.5" font-weight="700" fill="#F8FAFC">Module Video &amp; Hậu kỳ Tự động</text>
+          <text x="368" y="288" font-size="11.5" fill="#94A3B8">• OpenCV / UVC: Thu Live View trực tiếp</text>
+          <text x="368" y="308" font-size="11.5" fill="#94A3B8">• FFmpeg NVENC: Speed Ramp 0.25× + Nhạc</text>
+        </g>
+
+        <!-- ZONE 3: KIOSK & SSD -->
+        <rect x="726" y="10" width="224" height="340" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" />
+        <text x="738" y="32" font-size="12" font-weight="700" fill="#A78BFA">KIOSK &amp; LƯU TRỮ SSD</text>
+
+        <g class="node lit" data-phases="all live review">
+          <rect x="738" y="46" width="200" height="94" rx="8" fill="#0B1120" stroke="#10B981" stroke-width="1.8" />
+          <text x="750" y="66" font-size="13" font-weight="700" fill="#F8FAFC">Màn hình Kiosk TV</text>
+          <text x="750" y="85" font-size="11.5" fill="#94A3B8">• Live View &amp; Đếm ngược</text>
+          <text x="750" y="103" font-size="11.5" fill="#94A3B8">• So sánh Take 1 / 2 / 3</text>
+          <text x="750" y="121" font-size="11.5" fill="#94A3B8">• Chọn clip hoặc Retake</text>
+        </g>
+
+        <g class="node lit" data-phases="all review">
+          <rect x="738" y="152" width="200" height="76" rx="8" fill="#0B1120" stroke="#A78BFA" stroke-width="1.8" />
+          <text x="750" y="172" font-size="13" font-weight="700" fill="#F8FAFC">Chia sẻ QR Code</text>
+          <text x="750" y="191" font-size="11.5" fill="#94A3B8">• FastAPI Local Wi-Fi</text>
+          <text x="750" y="209" font-size="11.5" fill="#94A3B8">• Quét tải ~10–15 giây</text>
+        </g>
+
+        <g class="node lit" data-phases="all hw render review">
+          <rect x="738" y="240" width="200" height="88" rx="8" fill="#0B1120" stroke="#F59E0B" stroke-width="1.8" />
+          <text x="750" y="261" font-size="13" font-weight="700" fill="#F8FAFC">SSD Rời SanDisk 2TB</text>
+          <text x="750" y="280" font-size="11.5" fill="#94A3B8">• USB-C 10Gbps (~1 GB/s)</text>
+          <text x="750" y="298" font-size="11.5" fill="#94A3B8">• Direct Raw + Render</text>
+          <text x="750" y="316" font-size="11.5" fill="#94A3B8">• Lưu kho Take &amp; SQLite</text>
+        </g>
+
+        <!-- LINKS -->
+        <path class="sig flow-idle" data-phases="all shoot" d="M 278 80 L 310 80 L 310 141 L 354 141" fill="none" stroke="#38BDF8" stroke-width="2.4" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" />
+        <text x="285" y="70" font-size="11" font-weight="700" fill="#38BDF8">LAN</text>
+
+        <path class="sig flow-idle" data-phases="all shoot render" d="M 278 226 L 354 207" fill="none" stroke="#F59E0B" stroke-width="2.4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+        <text x="285" y="211" font-size="11" font-weight="700" fill="#F59E0B">USB-C</text>
+
+        <path class="sig flow-idle" data-phases="all live" d="M 278 301 L 354 288" fill="none" stroke="#10B981" stroke-width="2.4" marker-end="url(#arr-green)" />
+        <text x="285" y="288" font-size="11" font-weight="700" fill="#10B981">UVC</text>
+
+        <path class="sig flow-idle" data-phases="all live review" d="M 660 92 L 736 92" fill="none" stroke="#10B981" stroke-width="2.4" marker-end="url(#arr-green)" />
+        <text x="678" y="82" font-size="11" font-weight="700" fill="#10B981">HDMI</text>
+
+        <path class="sig flow-idle" data-phases="all review" d="M 660 190 L 736 190" fill="none" stroke="#A78BFA" stroke-width="2.4" marker-end="url(#arr-purple)" />
+        <text x="678" y="180" font-size="11" font-weight="700" fill="#A78BFA">Wi-Fi</text>
+
+        <path class="sig flow-idle" data-phases="all render review" d="M 660 284 L 736 284" fill="none" stroke="#F59E0B" stroke-width="2.4" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+        <text x="668" y="274" font-size="11" font-weight="700" fill="#F59E0B">SSD 10G</text>
+      </svg>
+    </div>
+
+    <div id="desc" class="desc-box">
+      <strong>Toàn hệ thống:</strong> Bấm chọn từng tab (Tầng Phần cứng, GlamBOT Studio, hoặc 4 bước hoạt động 1 → 4) để làm nổi bật các khối và luồng tín hiệu tương ứng.
+    </div>
+  </div>
+
+  <script>
+    const texts = {
+      all: '<strong>Toàn hệ thống:</strong> GlamBOT Studio Orchestrator trên Laptop đồng bộ Robot KR1410 (LAN), Sony A7 IV (USB-C), Live View (HDMI→UVC), Ổ cứng rời SanDisk 2TB SSD (USB-C 10Gbps) và Màn hình Kiosk (HDMI/Wi-Fi QR).',
+      hw: '<strong>Tầng Phần cứng (Hardware):</strong> Gồm cánh tay 7 trục Kassow KR1410 + bệ thép + E-Stop, cụm EOAT V2 CNC 6061-T6 + đệm cao su giảm chấn, Sony A7 IV + đèn LED Flicker-Free, USB Capture Card 4K60 và Ổ cứng rời SanDisk 2TB SSD.',
+      sw: '<strong>GlamBOT Studio Orchestrator:</strong> Ứng dụng Python + PySide6 chạy đa luồng (Core FSM &lt;20 ms, Robot Driver TCP/IP 100 Hz, Sony CrSDK, OpenCV UVC &amp; FFmpeg NVENC) đảm bảo đồng bộ chính xác và không treo UI.',
+      live: '<strong>Bước 1 — Live View:</strong> Sony A7 IV xuất Clean HDMI qua cửa cáp R6 → USB Capture Card 4K60 → OpenCV hiển thị trực tiếp lên màn hình Kiosk để khách căn dáng trước khi bấm quay.',
+      shoot: '<strong>Bước 2 — Đồng bộ Quay + Quét 7 trục:</strong> Core FSM kiểm tra Safety Interlock → kích hoạt Sony A7 IV quay 120fps qua USB-C trước 200 ms → gửi lệnh quỹ đạo Look-At qua Ethernet LAN cho Kassow KR1410.',
+      render: '<strong>Bước 3 — Tự động tải &amp; FFmpeg trên SSD SanDisk 2TB:</strong> Khi KR1410 báo MOTION_DONE, CrSDK dừng quay &amp; ghi thẳng clip gốc vào SSD SanDisk 2TB (USB-C 10Gbps) → FFmpeg NVENC render Speed Ramp 0.25× + nhạc + logo trong 3–5 giây.',
+      review: '<strong>Bước 4 — Chọn Clip &amp; QR:</strong> Video thành phẩm lưu trên SanDisk 2TB phát lặp lại trên Kiosk; khách so sánh Take 1/2/3, bấm Retake hoặc quét mã QR Wi-Fi tải trực tiếp về điện thoại.'
+    };
+    const btns = document.querySelectorAll('.tab-btn');
+    const nodes = document.querySelectorAll('.node');
+    const sigs = document.querySelectorAll('.sig');
+    const desc = document.getElementById('desc');
+
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      const p = btn.dataset.phase;
+      btns.forEach(b => b.classList.toggle('active', b === btn));
+      nodes.forEach(n => {
+        const ok = n.dataset.phases.split(' ').includes(p);
+        n.classList.toggle('lit', ok);
+        n.classList.toggle('dimmed', !ok);
+      });
+      sigs.forEach(s => {
+        const ok = s.dataset.phases.split(' ').includes(p);
+        s.classList.toggle('flow-active', ok && p !== 'all');
+        s.classList.toggle('flow-idle', p === 'all');
+        s.style.opacity = ok ? '1' : '0.14';
+      });
+      desc.innerHTML = texts[p];
+    }));
+  </script>
+</body>
+</html>
