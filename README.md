@@ -110,6 +110,7 @@ GlamBOT-KR1410-SonyA7IV/
 | 1 | **90° Right-Angle HDMI Type-A Cable (High-Flex)** | 3–5 m ultra-thin braided cable; passes cleanly through `+X` rib window |
 | 1 | **USB Capture Card (4K60 / 1080p120)** | Elgato Cam Link 4K or Magewell USB Capture for low-latency Clean HDMI |
 | 1 | **90° Right-Angle USB-C 10Gbps Cable (High-Flex)** | 3–5 m; carries Sony CrSDK trigger commands & fast clip auto-transfer |
+| 1 | **SanDisk 2TB External Portable SSD** | USB-C 3.2 Gen 2 (`~1050 MB/s`); dedicated high-speed drive for raw 120fps ingest, FFmpeg scratch/output, and multi-take event archive |
 | 1 | **Dummy Battery (NP-FZ100) or USB-C PD Supply** | Continuous AC power so the camera never dies mid-event |
 | 1–2 | **150W–300W Continuous LED Lights (Flicker-Free)** | Mandatory for `1/250 s` shutter speed at `120 fps` without banding |
 | 1 | **Heavy Steel Pedestal + E-Stop + Safety Mat/Zone** | Anchors the KR1410 base against high-acceleration reaction torque |
@@ -185,6 +186,7 @@ Static linear analysis on `SonyA7IV_Offset_L_Bracket_V2.SLDPRT` (`6061-T6 (SS)`,
 | Laptop ↔ KR1410 | Ethernet Cat6 LAN | `TCP/IP Socket (JSON)` or `ROS 2 DDS` via CBun | Trajectory ID, speed scale, `START/STOP/HOME`, `50–100 Hz` joint feedback, `MOTION_DONE` |
 | Laptop ↔ Sony A7 IV | `USB-C 10Gbps` High-Flex | `USB PTP/MTP` via **Sony CrSDK** | `Rec Start/Stop` trigger, `120 fps` config, auto-download raw clip (`2–4 s`) |
 | Sony A7 IV ↔ Laptop | `HDMI Type-A` → Capture Card | `Clean HDMI 1080p60/4K60` → `UVC` | Zero-lag live video feed for client framing |
+| Laptop ↔ SanDisk 2TB SSD | `USB-C 3.2 Gen 2` (10Gbps) | Direct Block Storage (`exFAT` / `NTFS`, `~1050 MB/s`) | Direct raw clip ingest (`raw/`), FFmpeg Speed-Ramp scratch/output (`rendered/`), SQLite session archive |
 | Laptop ↔ Client | HDMI Out + Wi-Fi LAN | Display + `HTTP/REST` QR Server | Full-screen review Kiosk + instant phone download |
 
 > [!WARNING]
@@ -258,7 +260,7 @@ Running disconnected off-the-shelf tools (Teach Pendant + Sony Imaging Edge + Wi
 - **Timing Desync (1–3 s error):** Manually pressing record and then launching the robot creates inconsistent offsets, ruining automated Speed Ramp curves. The Orchestrator triggers `Rec Start` exactly `200 ms` before `Motion Start` (`<20 ms` jitter).
 - **15-Second vs. 10-Minute Turnaround:** One click handles countdown, synchronized capture, USB-C ingest, FFmpeg slow-motion rendering, and full-screen Kiosk playback automatically.
 - **Live Take Selection:** Clients can watch Live View, exit to compare `Take 1 / Take 2 / Take 3` side by side, hit **Retake**, or scan a **QR code** for their favorite clip.
-- **Centralized Safety Interlock:** Blocks robot motion unless `Robot == READY`, `Camera == CONNECTED`, `Storage > 5 GB`, and `Safety Zone == CLEAR`.
+- **Centralized Safety Interlock:** Blocks robot motion unless `Robot == READY`, `Camera == CONNECTED`, `SanDisk 2TB SSD == MOUNTED (> 20 GB free)`, and `Safety Zone == CLEAR`.
 
 ---
 
