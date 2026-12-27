@@ -153,6 +153,8 @@ Static linear analysis on `SonyA7IV_Offset_L_Bracket_V2.SLDPRT` (`6061-T6 (SS)`,
 
 ## Electrical & signal architecture
 
+<img width="1200" alt="GlamBOT Hardware and Software Co-Design Architecture including SanDisk 2TB SSD" src="docs/images/hw_sw_architecture.svg" />
+
 ```text
                        ┌──────────────────────────────────────┐
                        │         LAPTOP / KIOSK PC            │
