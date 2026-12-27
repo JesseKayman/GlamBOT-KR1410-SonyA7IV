@@ -1,4 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+  <style>
+    @keyframes dashForward {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes dashReverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 24; }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .flow-fwd {
+      stroke-dasharray: 8 4;
+      animation: dashForward 0.85s linear infinite;
+    }
+    .flow-bi {
+      stroke-dasharray: 8 4;
+      animation: dashForward 1.0s linear infinite;
+    }
+    .pulse-box {
+      animation: pulseGlow 2.4s ease-in-out infinite;
+    }
+  </style>
   <defs>
     <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
@@ -50,14 +75,14 @@
   <!-- Mechanical & Local HDMI Links -->
   <line x1="160" y1="150" x2="160" y2="162" stroke="#64748B" stroke-width="2" />
   <line x1="160" y1="220" x2="160" y2="232" stroke="#64748B" stroke-width="2" />
-  <line x1="160" y1="298" x2="160" y2="310" stroke="#10B981" stroke-width="2" marker-end="url(#arr-green)" />
+  <line x1="160" y1="298" x2="160" y2="310" stroke="#10B981" stroke-width="2.2" class="flow-fwd" marker-end="url(#arr-green)" />
 
   <!-- ZONE 2: SOFTWARE ORCHESTRATOR (Center) -->
   <rect x="352" y="46" width="332" height="328" rx="12" fill="#111827" stroke="#38BDF8" stroke-width="2" />
   <text x="366" y="68" font-size="12" font-weight="700" fill="#38BDF8">GLAMBOT STUDIO ORCHESTRATOR (LAPTOP)</text>
 
   <!-- SW: Core FSM -->
-  <rect x="366" y="82" width="304" height="56" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8" />
+  <rect x="366" y="82" width="304" height="56" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8" class="pulse-box" />
   <text x="378" y="102" font-size="13" font-weight="700" fill="#F8FAFC">Core FSM &amp; Sync Engine (&lt;20 ms)</text>
   <text x="378" y="121" font-size="11.5" fill="#94A3B8">Safety Interlock • 3-2-1 • Rec (+200ms) → Go</text>
 
@@ -101,28 +126,28 @@
   <text x="760" y="332" font-size="11.5" fill="#94A3B8">• Direct Raw + Render</text>
   <text x="760" y="350" font-size="11.5" fill="#94A3B8">• Event Archive &amp; DB</text>
 
-  <!-- INTER-ZONE SIGNAL LINKS -->
+  <!-- ANIMATED INTER-ZONE SIGNAL LINKS -->
   <!-- Ethernet LAN -->
-  <path d="M 288 116 L 320 116 L 320 177 L 364 177" fill="none" stroke="#38BDF8" stroke-width="2.2" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" />
+  <path d="M 288 116 L 320 116 L 320 177 L 364 177" fill="none" stroke="#38BDF8" stroke-width="2.5" class="flow-bi" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" />
   <text x="295" y="106" font-size="11" font-weight="700" fill="#38BDF8">LAN</text>
 
   <!-- USB-C 10Gbps -->
-  <path d="M 288 262 L 364 243" fill="none" stroke="#F59E0B" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+  <path d="M 288 262 L 364 243" fill="none" stroke="#F59E0B" stroke-width="2.5" class="flow-bi" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
   <text x="295" y="247" font-size="11" font-weight="700" fill="#F59E0B">USB-C</text>
 
   <!-- UVC Live Feed -->
-  <path d="M 288 335 L 364 324" fill="none" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr-green)" />
+  <path d="M 288 335 L 364 324" fill="none" stroke="#10B981" stroke-width="2.5" class="flow-fwd" marker-end="url(#arr-green)" />
   <text x="295" y="322" font-size="11" font-weight="700" fill="#10B981">UVC</text>
 
   <!-- HDMI Out to Kiosk -->
-  <path d="M 670 128 L 746 128" fill="none" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr-green)" />
+  <path d="M 670 128 L 746 128" fill="none" stroke="#10B981" stroke-width="2.5" class="flow-fwd" marker-end="url(#arr-green)" />
   <text x="687" y="118" font-size="11" font-weight="700" fill="#10B981">HDMI</text>
 
   <!-- Wi-Fi QR -->
-  <path d="M 670 226 L 746 226" fill="none" stroke="#A78BFA" stroke-width="2.2" marker-end="url(#arr-purple)" />
+  <path d="M 670 226 L 746 226" fill="none" stroke="#A78BFA" stroke-width="2.5" class="flow-fwd" marker-end="url(#arr-purple)" />
   <text x="687" y="216" font-size="11" font-weight="700" fill="#A78BFA">Wi-Fi</text>
 
   <!-- SSD 10Gbps -->
-  <path d="M 670 320 L 746 320" fill="none" stroke="#F59E0B" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+  <path d="M 670 320 L 746 320" fill="none" stroke="#F59E0B" stroke-width="2.5" class="flow-bi" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
   <text x="680" y="310" font-size="11" font-weight="700" fill="#F59E0B">SSD 10G</text>
 </svg>
