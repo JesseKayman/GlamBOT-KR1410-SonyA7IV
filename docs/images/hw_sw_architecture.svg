@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="390" rx="14" fill="#0B1120" />
+
+  <!-- Title Bar -->
+  <text x="24" y="30" font-size="15" font-weight="700" fill="#F8FAFC">GLAMBOT KR1410 + SONY A7 IV — HARDWARE &amp; SOFTWARE CO-DESIGN ARCHITECTURE</text>
+  <text x="936" y="30" font-size="12" font-weight="600" fill="#94A3B8" text-anchor="end">Real-Time Sync (&lt;20 ms) • SanDisk 2TB SSD • Kiosk QR</text>
+
+  <!-- ZONE 1: HARDWARE (Left) -->
+  <rect x="20" y="46" width="280" height="328" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" />
+  <text x="34" y="68" font-size="12" font-weight="700" fill="#38BDF8">HARDWARE LAYER (TẦNG PHẦN CỨNG)</text>
+
+  <!-- HW: Kassow KR1410 -->
+  <rect x="32" y="82" width="256" height="68" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="44" y="103" font-size="13" font-weight="700" fill="#F8FAFC">Kassow KR1410 (7-Axis Cobot)</text>
+  <text x="44" y="121" font-size="11.5" fill="#94A3B8">10 kg payload • 1400 mm reach • CBun</text>
+  <text x="44" y="138" font-size="11.5" fill="#94A3B8">Heavy Steel Pedestal + E-Stop Safety</text>
+
+  <!-- HW: EOAT V2 Mechanical -->
+  <rect x="32" y="162" width="256" height="58" rx="8" fill="#0F172A" stroke="#475569" stroke-width="1.5" />
+  <text x="44" y="182" font-size="12.5" font-weight="700" fill="#F8FAFC">EOAT V2 CNC + Rubber Pads</text>
+  <text x="44" y="200" font-size="11.5" fill="#94A3B8">ISO-50 • L-Bracket 136 mm • R6 Cable Window</text>
+
+  <!-- HW: Sony A7 IV + LED -->
+  <rect x="32" y="232" width="256" height="66" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8" />
+  <text x="44" y="253" font-size="13" font-weight="700" fill="#F8FAFC">Sony A7 IV (100/120fps)</text>
+  <text x="44" y="271" font-size="11.5" fill="#94A3B8">Dummy Battery • Flicker-Free LED Lights</text>
+  <text x="44" y="288" font-size="11.5" fill="#94A3B8">90° HDMI + USB-C 10Gbps High-Flex Cables</text>
+
+  <!-- HW: USB Capture Card -->
+  <rect x="32" y="310" width="256" height="50" rx="8" fill="#0F172A" stroke="#10B981" stroke-width="1.6" />
+  <text x="44" y="331" font-size="12.5" font-weight="700" fill="#F8FAFC">USB Capture Card 4K60</text>
+  <text x="44" y="348" font-size="11.5" fill="#94A3B8">Clean HDMI → UVC (Ultra-Low Latency)</text>
+
+  <!-- Mechanical & Local HDMI Links -->
+  <line x1="160" y1="150" x2="160" y2="162" stroke="#64748B" stroke-width="2" />
+  <line x1="160" y1="220" x2="160" y2="232" stroke="#64748B" stroke-width="2" />
+  <line x1="160" y1="298" x2="160" y2="310" stroke="#10B981" stroke-width="2" marker-end="url(#arr-green)" />
+
+  <!-- ZONE 2: SOFTWARE ORCHESTRATOR (Center) -->
+  <rect x="352" y="46" width="332" height="328" rx="12" fill="#111827" stroke="#38BDF8" stroke-width="2" />
+  <text x="366" y="68" font-size="12" font-weight="700" fill="#38BDF8">GLAMBOT STUDIO ORCHESTRATOR (LAPTOP)</text>
+
+  <!-- SW: Core FSM -->
+  <rect x="366" y="82" width="304" height="56" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8" />
+  <text x="378" y="102" font-size="13" font-weight="700" fill="#F8FAFC">Core FSM &amp; Sync Engine (&lt;20 ms)</text>
+  <text x="378" y="121" font-size="11.5" fill="#94A3B8">Safety Interlock • 3-2-1 • Rec (+200ms) → Go</text>
+
+  <!-- SW: Robot Driver -->
+  <rect x="366" y="150" width="304" height="54" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5" />
+  <text x="378" y="170" font-size="12.5" font-weight="700" fill="#F8FAFC">Robot Control Module (7-DoF Look-At)</text>
+  <text x="378" y="189" font-size="11.5" fill="#94A3B8">MATLAB / ROS 2 Path • TCP/IP Socket 100 Hz</text>
+
+  <!-- SW: Camera CrSDK -->
+  <rect x="366" y="216" width="304" height="54" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" />
+  <text x="378" y="236" font-size="12.5" font-weight="700" fill="#F8FAFC">Camera Module (Sony CrSDK / PTP)</text>
+  <text x="378" y="255" font-size="11.5" fill="#94A3B8">Trigger Start/Stop • Auto-Transfer MP4 (2–4s)</text>
+
+  <!-- SW: Live + FFmpeg -->
+  <rect x="366" y="282" width="304" height="78" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.5" />
+  <text x="378" y="303" font-size="12.5" font-weight="700" fill="#F8FAFC">Live Capture &amp; Auto Post-Processing</text>
+  <text x="378" y="321" font-size="11.5" fill="#94A3B8">• OpenCV / UVC: Real-Time Clean HDMI Feed</text>
+  <text x="378" y="340" font-size="11.5" fill="#94A3B8">• FFmpeg NVENC: Speed Ramp 0.25× + Music</text>
+
+  <!-- ZONE 3: CLIENT KIOSK & STORAGE (Right) -->
+  <rect x="736" y="46" width="204" height="328" rx="12" fill="#111827" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 3" />
+  <text x="748" y="68" font-size="12" font-weight="700" fill="#A78BFA">KIOSK &amp; SSD STORAGE</text>
+
+  <!-- Kiosk Display -->
+  <rect x="748" y="82" width="180" height="94" rx="8" fill="#0F172A" stroke="#10B981" stroke-width="1.8" />
+  <text x="760" y="102" font-size="13" font-weight="700" fill="#F8FAFC">Client Kiosk TV</text>
+  <text x="760" y="121" font-size="11.5" fill="#94A3B8">• Live View &amp; 3-2-1</text>
+  <text x="760" y="139" font-size="11.5" fill="#94A3B8">• Compare Take 1 / 2 / 3</text>
+  <text x="760" y="157" font-size="11.5" fill="#94A3B8">• Approve or Retake</text>
+
+  <!-- QR Delivery -->
+  <rect x="748" y="188" width="180" height="76" rx="8" fill="#0F172A" stroke="#A78BFA" stroke-width="1.8" />
+  <text x="760" y="208" font-size="13" font-weight="700" fill="#F8FAFC">QR Code Sharing</text>
+  <text x="760" y="227" font-size="11.5" fill="#94A3B8">• FastAPI Local Wi-Fi</text>
+  <text x="760" y="245" font-size="11.5" fill="#94A3B8">• Instant Download (~10s)</text>
+
+  <!-- External Storage: SanDisk 2TB SSD -->
+  <rect x="748" y="276" width="180" height="84" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="1.8" />
+  <text x="760" y="296" font-size="12.5" font-weight="700" fill="#F8FAFC">SanDisk 2TB SSD</text>
+  <text x="760" y="314" font-size="11.5" fill="#94A3B8">• USB-C 10Gbps (~1GB/s)</text>
+  <text x="760" y="332" font-size="11.5" fill="#94A3B8">• Direct Raw + Render</text>
+  <text x="760" y="350" font-size="11.5" fill="#94A3B8">• Event Archive &amp; DB</text>
+
+  <!-- INTER-ZONE SIGNAL LINKS -->
+  <!-- Ethernet LAN -->
+  <path d="M 288 116 L 320 116 L 320 177 L 364 177" fill="none" stroke="#38BDF8" stroke-width="2.2" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" />
+  <text x="295" y="106" font-size="11" font-weight="700" fill="#38BDF8">LAN</text>
+
+  <!-- USB-C 10Gbps -->
+  <path d="M 288 262 L 364 243" fill="none" stroke="#F59E0B" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+  <text x="295" y="247" font-size="11" font-weight="700" fill="#F59E0B">USB-C</text>
+
+  <!-- UVC Live Feed -->
+  <path d="M 288 335 L 364 324" fill="none" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr-green)" />
+  <text x="295" y="322" font-size="11" font-weight="700" fill="#10B981">UVC</text>
+
+  <!-- HDMI Out to Kiosk -->
+  <path d="M 670 128 L 746 128" fill="none" stroke="#10B981" stroke-width="2.2" marker-end="url(#arr-green)" />
+  <text x="687" y="118" font-size="11" font-weight="700" fill="#10B981">HDMI</text>
+
+  <!-- Wi-Fi QR -->
+  <path d="M 670 226 L 746 226" fill="none" stroke="#A78BFA" stroke-width="2.2" marker-end="url(#arr-purple)" />
+  <text x="687" y="216" font-size="11" font-weight="700" fill="#A78BFA">Wi-Fi</text>
+
+  <!-- SSD 10Gbps -->
+  <path d="M 670 320 L 746 320" fill="none" stroke="#F59E0B" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)" />
+  <text x="680" y="310" font-size="11" font-weight="700" fill="#F59E0B">SSD 10G</text>
+</svg>
